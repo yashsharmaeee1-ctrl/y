@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Elite — 22nd Anniversary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Great+Vibes&family=Alex+Brush&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  html, body {
+    margin: 0; padding: 0; background:#111; color:#eee;
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display:flex; flex-direction:column; align-items:center; gap:18px;
+    padding: 24px 12px 60px;
+    box-sizing: border-box;
+  }
+  h1 { font-weight:500; font-size: 18px; letter-spacing: .5px; opacity:.85; margin: 0; }
+  .frame {
+    width: min(96vw, 1080px); aspect-ratio: 1/1;
+    box-shadow: 0 12px 40px rgba(0,0,0,.6);
+    border-radius: 6px; overflow: hidden; background:#000;
+  }
+  .frame img, .frame object { width:100%; height:100%; display:block; }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  button {
+    background: linear-gradient(180deg,#ffe066,#c8950b);
+    color:#1a1100; border:0; padding: 12px 22px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255,200,40,.25);
+  }
+  button:hover { filter: brightness(1.08); }
+  .hint { font-size: 13px; opacity: .65; max-width: 600px; text-align:center; line-height:1.5; }
+  a { color:#ffd24a; }
+</style>
+</head>
+<body>
+  <h1>Elite — Trinity of Hands · 22nd Anniversary</h1>
+
+  <div class="frame">
+    <object id="svgObj" type="image/svg+xml" data="elite-22-trinity.svg"></object>
+  </div>
+
+  <div class="actions">
+    <button id="dlPng">Download PNG (1080×1080)</button>
+    <button id="dlPng2x">Download PNG (2160×2160 HD)</button>
+    <a href="elite-22-trinity.svg" download><button>Download SVG (vector)</button></a>
+  </div>
+
+  <p class="hint">
+    Tip: For a WhatsApp profile picture, the 1080×1080 PNG is ideal.
+    The HD 2160×2160 version is great for posters and printing.
+    The SVG is fully editable in any vector editor (Illustrator, Inkscape, Figma).
+  </p>
+
+<script>
+async function svgToPng(scale) {
+  const res = await fetch('elite-22-trinity.svg', { cache: 'no-cache' });
+  const svgText = await res.text();
+  const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  await new Promise((ok, err) => { img.onload = ok; img.onerror = err; img.src = url; });
+
+  const size = 1080 * scale;
+  const c = document.createElement('canvas');
+  c.width = size; c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#000'; ctx.fillRect(0,0,size,size);
+  ctx.drawImage(img, 0, 0, size, size);
+
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png');
+  a.download = `elite-22-anniversary-${size}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('dlPng').addEventListener('click',  () => svgToPng(1));
+document.getElementById('dlPng2x').addEventListener('click',() => svgToPng(2));
+</script>
+</body>
+</html>
